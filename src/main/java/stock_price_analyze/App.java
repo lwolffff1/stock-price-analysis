@@ -1,19 +1,15 @@
 package stock_price_analyze;
 
-import java.util.List;
-import java.util.Scanner;
-
-import stock_price_analyze.data.CsvReader;
-import stock_price_analyze.model.StockPrice;
-import stock_price_analyze.service.StockAnalyzer;
-
 import org.springframework.boot.SpringApplication;
+import org.springframework.cache.annotation.EnableCaching;
+
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 /**
  * Hello world!
  *
  */
 @SpringBootApplication 
+@EnableCaching
 public class App 
 {
 

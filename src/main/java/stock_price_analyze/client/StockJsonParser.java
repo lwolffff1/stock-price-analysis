@@ -9,6 +9,7 @@ import java.util.Map;
 
 import org.springframework.stereotype.Component;
 
+import stock_price_analyze.exception.ExternalApiException;
 import stock_price_analyze.model.StockPrice;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -30,11 +31,39 @@ public class StockJsonParser {
 
     // Hàm này điều khiển quá trình chuyển đổi dữ liệu JSON thành danh sách các đối tượng StockPrice
     public List<StockPrice> parseDailyStockPrices(String json) {
-        JsonNode root = jsonMapper.readTree(json);
+        JsonNode root;
+        try {
+            root = jsonMapper.readTree(json);
+        } catch (Exception e) {
+            throw new ExternalApiException(
+                "Failed to parse JSON response from Alpha Vantage",
+                e
+            );
+        }
+        JsonNode errorNode = root.path("Error Message");
+
+        if (errorNode.isString()) {
+            throw new ExternalApiException(
+                "Alpha Vantage rejected the API request"
+            );
+        }
+
+        JsonNode noteNode = root.path("Note");
+        if (noteNode.isString()) {
+            throw new ExternalApiException(
+                "Alpha Vantage API limit reached: " + noteNode.asString()
+            );
+        }
+        JsonNode informationNode = root.path("Information");
+        if (informationNode.isString()) {
+            throw new ExternalApiException(
+                "Alpha Vantage API returned an information message: " + informationNode.asString()
+            );
+        }
         JsonNode timeSeriesNode = root.path("Time Series (Daily)");
         
         if(!timeSeriesNode.isObject()) {
-            throw new IllegalArgumentException("Invalid JSON format: Time Series (Daily) not found");
+            throw new ExternalApiException("Invalid JSON format: Time Series (Daily) not found");
         }
 
         
@@ -45,11 +74,28 @@ public class StockJsonParser {
            
             JsonNode closeNode = dailyData.path("4. close");
             if(!closeNode.isString()) {
-                throw new IllegalArgumentException("Missing or invalid closing price for date: " + date);
+                throw new ExternalApiException("Missing or invalid closing price for date: " + date);
             }
-            double close = Double.parseDouble(closeNode.asString());
+            double close;
+            try {
+                close = Double.parseDouble(closeNode.asString());
+            } catch (NumberFormatException e) {
+                throw new ExternalApiException("Invalid closing price for date: " + date
+                    , e
+                );
+            }
+            if (!Double.isFinite(close) || close <= 0) {
+                throw new ExternalApiException(
+                    "Invalid closing price for date: " + date
+                );
+            }   
             StockPrice stockPrice = new StockPrice(date, close);
             stockPrices.add(stockPrice);
+        }
+        if (stockPrices.isEmpty()) {
+            throw new ExternalApiException(
+                "Alpha Vantage returned no stock prices"
+            );
         }
         stockPrices.sort(
             Comparator.comparing(StockPrice::getDate)

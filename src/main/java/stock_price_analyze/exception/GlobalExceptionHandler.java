@@ -7,6 +7,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice // Xử lý Exception phát sinh từ các Controller trong ứng dụng
@@ -44,6 +45,23 @@ public class GlobalExceptionHandler {
         problemDetail.setDetail(
             "Missing required parameter: " + ex.getParameterName()
         );
+        return problemDetail;
+    }
+    @ExceptionHandler(HandlerMethodValidationException.class) 
+    public  ProblemDetail handleValidationException(HandlerMethodValidationException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatus(ex.getStatusCode());
+        problemDetail.setDetail("Invalid request parameters: " + ex.getMessage());
+        return problemDetail;
+    }
+    @ExceptionHandler(ExternalApiException.class)
+    public ProblemDetail handleExternalApiException(
+            ExternalApiException ex) {
+
+        ProblemDetail problemDetail =
+                ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY);
+
+        problemDetail.setDetail("Failed to retrieve stock data.");
+
         return problemDetail;
     }
 }

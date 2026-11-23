@@ -53,6 +53,11 @@ public class StockAnalyzer {
         if (k <= 0 || k > stockPrices.size()) {
             throw new IllegalArgumentException("Invalid value of k");
         }
+        if (stockPrices == null || stockPrices.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Stock price list cannot be null or empty"
+            );
+        }
         double windowSum = 0.0;
         for (int i = 0; i < k; i++) {
             windowSum += stockPrices.get(i).getPrice();
@@ -88,6 +93,11 @@ public class StockAnalyzer {
     public double getAverage(List<StockPrice> stockPrices, int k) {
         if (k <= 0 || k > stockPrices.size()) {
             throw new IllegalArgumentException("Invalid value of k");
+        }
+        if (stockPrices == null || stockPrices.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Stock price list cannot be null or empty"
+            );
         }
 
         double sum = 0.0;
