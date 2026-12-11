@@ -15,7 +15,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail handleIllegalArgumentException(IllegalArgumentException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
-        problemDetail.setDetail(ex.getMessage());
+        problemDetail.setDetail( "Invalid request parameters." );
         return problemDetail;
     }
 
@@ -50,7 +50,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HandlerMethodValidationException.class) 
     public  ProblemDetail handleValidationException(HandlerMethodValidationException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(ex.getStatusCode());
-        problemDetail.setDetail("Invalid request parameters: " + ex.getMessage());
+        problemDetail.setDetail( "One or more request parameters are invalid." );
         return problemDetail;
     }
     @ExceptionHandler(ExternalApiException.class)

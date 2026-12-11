@@ -3,7 +3,7 @@ package stock_price_analyze.controller;
 import java.io.IOException;
 import java.util.List;
 
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,6 +19,7 @@ import stock_price_analyze.dto.NextHigherPriceIndexResponse;
 
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 
 public class StockController {
 

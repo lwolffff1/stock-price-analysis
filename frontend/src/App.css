@@ -1,0 +1,473 @@
+
+/* =========================================
+   1. APP LAYOUT
+========================================= */
+
+.app {
+  min-height: 100vh;
+  background-color: #f5f7fb;
+  color: #172b4d;
+}
+
+/* =========================================
+   2. NAVIGATION BAR
+========================================= */
+
+.navbar {
+  width: 100%;
+  background-color: #142747;
+  color: #ffffff;
+  padding: 20px 0;
+}
+
+.navbar-content {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.brand-icon {
+  font-size: 28px;
+  color: #28c784;
+}
+
+.nav-label {
+  color: #cbd5e1;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* =========================================
+   3. MAIN DASHBOARD
+========================================= */
+
+.dashboard {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 42px 0 70px;
+}
+
+.page-header {
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  margin: 0 0 12px;
+
+  color: #142747;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 750;
+}
+
+.page-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   4. GENERAL CARD
+========================================= */
+
+.card {
+  width: 100%;
+  background-color: #ffffff;
+
+  border: 1px solid #e1e8f0;
+  border-radius: 14px;
+
+  padding: 26px;
+
+  box-shadow:
+    0 4px 18px rgba(20, 39, 71, 0.05);
+}
+
+/* =========================================
+   5. STOCK SEARCH FORM
+========================================= */
+
+.search-form {
+  display: grid;
+
+  grid-template-columns: 1.2fr 0.7fr 1.1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px 15px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+  color: #172b4d;
+
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-input:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+/* =========================================
+   6. SEARCH BUTTONS
+========================================= */
+
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 24px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: #07864d;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #066b3e;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: #142747;
+  border-color: #cbd5e1;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+/* =========================================
+   7. STOCK SUMMARY
+========================================= */
+
+.results-section {
+  margin-top: 32px;
+}
+
+.summary-header {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  color: #142747;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.stock-meta {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.summary-header .stock-meta {
+  margin: 0;
+}
+
+.summary-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+.metric-card {
+  min-width: 0;
+  padding: 28px;
+
+  border: 1px solid;
+  border-radius: 14px;
+}
+
+.metric-green {
+  background-color: #effbf5;
+  border-color: #b7ead0;
+}
+
+.metric-blue {
+  background-color: #eef5ff;
+  border-color: #c4d9ff;
+}
+
+.metric-label {
+  margin: 0 0 14px;
+
+  color: #475569;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.metric-value {
+  margin: 0;
+
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.metric-green .metric-value {
+  color: #047747;
+}
+
+.metric-blue .metric-value {
+  color: #1d4e9e;
+}
+
+/* =========================================
+   8. STOCK PRICE CHART
+========================================= */
+
+.chart-section {
+  margin-top: 26px;
+}
+
+.chart-header {
+  margin-bottom: 24px;
+}
+
+.chart-header .section-title {
+  margin-bottom: 8px;
+}
+
+.chart-header .stock-meta {
+  margin: 0;
+}
+
+.chart-wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   9. STOCK PRICE TABLE
+========================================= */
+
+.price-section {
+  margin-top: 26px;
+}
+
+.price-header {
+  margin-bottom: 20px;
+}
+
+.price-header .section-title {
+  margin-bottom: 8px;
+}
+
+.price-header .stock-meta {
+  margin: 0;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.price-table th {
+  background-color: #f1f5f9;
+  color: #475569;
+
+  padding: 14px 16px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.price-table td {
+  padding: 16px;
+  color: #334155;
+
+  border-bottom: 1px solid #e8edf4;
+}
+
+.price-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.price-table th:last-child,
+.price-table td:last-child {
+  text-align: right;
+}
+
+.price-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================
+   10. SEARCH RESULT
+========================================= */
+
+.search-result {
+  margin-top: 26px;
+}
+
+.search-result h2 {
+  margin: 0 0 18px;
+  color: #142747;
+  font-size: 22px;
+}
+
+.search-result p {
+  color: #475569;
+}
+
+.search-result .result-price {
+  color: #047747;
+  font-size: 32px;
+  font-weight: 750;
+}
+
+/* =========================================
+   11. ERROR MESSAGES
+========================================= */
+
+.error-message {
+  margin-top: 16px;
+  padding: 14px 18px;
+
+  color: #b42318;
+  background-color: #fff1f0;
+
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+  .search-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-group:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .dashboard {
+    padding-top: 28px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .metric-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 540px) {
+
+  .navbar {
+    padding: 16px 0;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group:first-child {
+    grid-column: auto;
+  }
+
+  .search-actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .page-header h1 {
+    font-size: 28px;
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+}

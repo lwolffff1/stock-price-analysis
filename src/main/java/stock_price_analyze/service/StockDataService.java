@@ -3,11 +3,12 @@ package stock_price_analyze.service;
 import java.util.List;
 
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.stereotype.Service;
 
 import stock_price_analyze.client.StockApiClient;
 import stock_price_analyze.client.StockJsonParser;
 import stock_price_analyze.model.StockPrice;
-
+@Service
 public class StockDataService {
     private final StockApiClient stockApiClient;
     private final StockJsonParser stockJsonParser;

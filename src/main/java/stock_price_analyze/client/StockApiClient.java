@@ -12,10 +12,14 @@ public class StockApiClient {
     private final RestClient restClient;
     private final String apiKey;
     public StockApiClient(@Value("${STOCK_API_KEY}") String apiKey) {
+        if (apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException(
+                "STOCK_API_KEY must be configured."
+            );
+        }
+        
         this.restClient = RestClient.create(
             "https://www.alphavantage.co" );
-
-        
         this.apiKey = apiKey;
     }
 
