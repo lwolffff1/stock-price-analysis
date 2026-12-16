@@ -47,7 +47,7 @@ public class GlobalExceptionHandler {
         );
         return problemDetail;
     }
-    @ExceptionHandler(HandlerMethodValidationException.class) 
+    @ExceptionHandler(HandlerMethodValidationException.class)
     public  ProblemDetail handleValidationException(HandlerMethodValidationException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatus(ex.getStatusCode());
         problemDetail.setDetail( "One or more request parameters are invalid." );
@@ -61,6 +61,19 @@ public class GlobalExceptionHandler {
                 ProblemDetail.forStatus(HttpStatus.BAD_GATEWAY);
 
         problemDetail.setDetail("Failed to retrieve stock data.");
+
+        return problemDetail;
+    }
+    @ExceptionHandler(ExternalApiTimeoutException.class)
+    public ProblemDetail handleExternalApiTimeoutException(
+            ExternalApiTimeoutException ex) {
+
+        ProblemDetail problemDetail =
+            ProblemDetail.forStatus(HttpStatus.GATEWAY_TIMEOUT);
+
+        problemDetail.setDetail(
+            "The external stock API took too long to respond."
+        );
 
         return problemDetail;
     }
